@@ -3,7 +3,7 @@
 - **Candidate Name**: `SHAIK JAHEER AHMED`
 - **Institution & Roll**: `VIT Chennai | 23BAI1172`
 - **GitHub Link**: `https://github.com/WhiteHorse2209/yubi-challenge-bond-pricing`
-- **Target Commit Hash**: `18944a0`
+- **Target Commit Hash**: `b49cd7ece9fa6b2541be46cd7efbe293ffc46b14`
 
 ## 1 Problem Definition
 Fixed-income desks require audit-grade deterministic bond pricing alongside high-throughput portfolio analytics and demand-aware quoting. Binary floats introduce rounding drift on large notionals, naive schedule rolls misalign month-ends and holiday clusters, and unguarded YTM solvers fail on negative yields or long maturities. This engine delivers a `Decimal` reference pricer, a vectorized NumPy batch path (100k+ bonds), yield-curve bootstrapping, and a log-log elasticity quote optimizer via FastAPI, CLI, and a single-page UI.
@@ -34,9 +34,9 @@ Automated Hypothesis and unit tests verify: $|P(y(P))-P|<10^{-8}$; par bond $P_{
 
 ## 6 Empirical Benchmarks
 Measured on Windows 11 AMD64, Intel 8 logical cores, 7.77 GB RAM, Python 3.12.13, NumPy 2.5.5, seed `42` (`bench/results.md`):
-- **Single-Bond Warm Latency (N=1,000)**: `price_from_yield` p50 `451.85 us` (p99 `1725.21 us`); `yield_from_price` p50 `758.05 us` (p99 `3077.6 us`); `risk_metrics` p50 `1177.55 us`; cold schedule p50 `98.55 us`.
-- **Vectorized Batch**: `487,685.9` bonds/s (1k), `345,037.0` bonds/s (10k), `387,645.9` bonds/s (100k in `257.97 ms`; peak traced RAM `139.42 MB`).
-- **Vectorized vs Scalar (N=5,000)**: `34,413.59 ms` scalar vs `300.61 ms` E2E (**114.5x**) and `43.08 ms` kernel (**798.8x**).
+- **Single-Bond Warm Latency (N=1,000)**: `price_from_yield` p50 `671.6 us` (p99 `1077.83 us`); `yield_from_price` p50 `1340.05 us` (p99 `2402.45 us`); `risk_metrics` p50 `2091.9 us`; cold schedule p50 `165.6 us`.
+- **Vectorized Batch**: `444,523.5` bonds/s (1k), `352,934.1` bonds/s (10k), `324,101.8` bonds/s (100k in `308.55 ms`; peak traced RAM `139.42 MB`).
+- **Vectorized vs Scalar (N=5,000)**: `35,743.84 ms` scalar vs `331.25 ms` E2E (**107.9x**) and `36.23 ms` kernel (**986.6x**).
 - **YTM Solver (N=1,000, -20%..+40%)**: p50 `7.0`, p95 `16.0`, p99 `22.0`, max `28` iterations (897 Newton, 103 Brent).
 
 ## 7 Trade-Off Analysis & Scalability Limits
