@@ -1,9 +1,9 @@
 # Problem 1 – High-Precision Bond Pricing Engine
 
 - **Candidate Name**: `SHAIK JAHEER AHMED`
-- **Institution & Roll**: `VIT CHENNAI AND 23BAI1172`
+- **Institution & Roll**: `VIT Chennai | 23BAI1172`
 - **GitHub Link**: `https://github.com/WhiteHorse2209/yubi-challenge-bond-pricing`
-- **Target Commit Hash**: `[TARGET_COMMIT_HASH]`
+- **Target Commit Hash**: `18944a0`
 
 ## 1 Problem Definition
 Fixed-income desks require audit-grade deterministic bond pricing alongside high-throughput portfolio analytics and demand-aware quoting. Binary floats introduce rounding drift on large notionals, naive schedule rolls misalign month-ends and holiday clusters, and unguarded YTM solvers fail on negative yields or long maturities. This engine delivers a `Decimal` reference pricer, a vectorized NumPy batch path (100k+ bonds), yield-curve bootstrapping, and a log-log elasticity quote optimizer via FastAPI, CLI, and a single-page UI.
