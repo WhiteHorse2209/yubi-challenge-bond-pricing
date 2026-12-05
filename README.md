@@ -72,3 +72,37 @@ uv run --frozen uvicorn api.app:app --host 127.0.0.1 --port 8000
 ```
 
 Open `http://127.0.0.1:8000` for the interactive term-sheet, cash-flow, risk, and elasticity workbench, or `http://127.0.0.1:8000/docs` for OpenAPI docs.
+
+## Execution Proof & Screenshots
+
+### 1. Single-Page Bond Pricing & Elasticity Workbench UI
+Term-sheet inputs, real-time clean/dirty/accrued valuation, duration/convexity/DV01 risk cards, and full cash-flow schedule:
+
+![Web UI Pricing and Cash-Flow Schedule](bench/screenshots/05-ui-pricing-and-schedule.png)
+
+Interactive log-log price elasticity regression (`E = -2.3611`, 95% CI `[-2.507, -2.216]`) and bounded quote optimizer (`P* = 108.0000`, yield `3.4554%`):
+
+![Web UI Price Elasticity and Optimal Quote Chart](bench/screenshots/06-ui-elasticity-chart.png)
+
+### 2. End-to-End Demo & CLI Workflows
+Full end-to-end demo (`cli.main demo`) demonstrating par-curve bootstrapping, sample portfolio pricing, `0.00E+2` YTM round-trip parity, elasticity optimization, 100k batch pricing, and test execution:
+
+![End-to-End Demo Output](bench/screenshots/01-e2e-demo.png)
+
+Focused CLI invocations for single-bond pricing/risk, quarterly amortizing cash flows (`ABS_AMORT_QTR`), and demand elasticity:
+
+![CLI Pricing Cashflows and Elasticity](bench/screenshots/02-cli-pricing-cashflows-elasticity.png)
+
+### 3. Live FastAPI Server & 100,000-Bond Vectorized Batch API
+Uvicorn server serving `/health` and vectorized `POST /batch/price` (`100,000` bonds priced and risked in `423.54 ms`, `236,105.0 bonds/sec`):
+
+![FastAPI Server Logs](bench/screenshots/07-api-server-logs.png)
+
+![100k Bond Batch API Response](bench/screenshots/08-api-100k-batch-response.png)
+
+### 4. Automated Test Suite, 91% Core Coverage & Static Checks
+37 automated unit, edge-case, Hypothesis property-based, concurrency, and parity tests passing with 91% coverage across `daycount`, `pricing`, and `schedule`, plus clean `ruff` lint checks:
+
+![Pytest and Coverage Report](bench/screenshots/03-pytest-coverage.png)
+
+![Ruff Lint Check](bench/screenshots/04-ruff-lint.png)
