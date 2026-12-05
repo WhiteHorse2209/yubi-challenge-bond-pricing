@@ -12,3 +12,5 @@ dist/
 build/
 .DS_Store
 *.log
+.AI_AUDIT_NOTES.md
+.DEFENSE.md

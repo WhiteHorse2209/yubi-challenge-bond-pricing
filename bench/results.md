@@ -11,24 +11,24 @@
 ## 1. Single-Bond Latency (microseconds, N=1,000 runs)
 | Operation | p50 (us) | p95 (us) | p99 (us) | Mean (us) |
 |---|---:|---:|---:|---:|
-| `price_from_yield` (warm cache) | 451.85 | 1232.1 | 1725.21 | 571.72 |
-| `yield_from_price` (warm cache) | 758.05 | 2161.07 | 3077.6 | 1033.7 |
-| `risk_metrics` (warm cache) | 1177.55 | 2637.15 | 3556.05 | 1404.65 |
-| `generate_schedule` (cold, N=200) | 98.55 | 202.43 | 425.91 | 113.25 |
+| `price_from_yield` (warm cache) | 671.6 | 741.12 | 1077.83 | 686.99 |
+| `yield_from_price` (warm cache) | 1340.05 | 1502.9 | 2402.45 | 1379.54 |
+| `risk_metrics` (warm cache) | 2091.9 | 2198.8 | 2436.08 | 2101.74 |
+| `generate_schedule` (cold, N=200) | 165.6 | 175.7 | 218.55 | 167.81 |
 
 ## 2. Vectorized Batch Throughput (price + duration + convexity + DV01)
 | Batch Size | Kernel Median Time (ms) | Kernel Throughput (bonds/sec) |
 |---:|---:|---:|
-| 1,000 | 2.051 | 487,685.9 |
-| 10,000 | 28.982 | 345,037.0 |
-| 100,000 | 257.967 | 387,645.9 |
+| 1,000 | 2.25 | 444,523.5 |
+| 10,000 | 28.334 | 352,934.1 |
+| 100,000 | 308.545 | 324,101.8 |
 
 - **100k-Bond Traced Memory (`tracemalloc`)**: current `44.81 MB`, peak `139.42 MB`.
 
 ## 3. Vectorized vs Scalar Speedup (N=5,000 bonds, 50 cached schedules)
-- **Scalar Decimal Reference (`price_from_yield` + `risk_metrics`)**: `34413.59 ms`
-- **Vectorized End-to-End (`prepare_batch_arrays` + `price_prepared_batch`)**: `300.61 ms` (**114.5x speedup**)
-- **Vectorized Kernel Only (`price_prepared_batch`)**: `43.08 ms` (**798.8x speedup**)
+- **Scalar Decimal Reference (`price_from_yield` + `risk_metrics`)**: `35743.84 ms`
+- **Vectorized End-to-End (`prepare_batch_arrays` + `price_prepared_batch`)**: `331.25 ms` (**107.9x speedup**)
+- **Vectorized Kernel Only (`price_prepared_batch`)**: `36.23 ms` (**986.6x speedup**)
 
 ## 4. YTM Solver Iterations Distribution (N=1,000 bonds, yields -20% to +40%)
 | Metric | Value |

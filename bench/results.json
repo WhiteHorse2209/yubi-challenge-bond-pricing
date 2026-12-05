@@ -12,43 +12,43 @@
   },
   "single_bond": {
     "price_from_yield_warm": {
-      "p50_us": 451.85,
-      "p95_us": 1232.1,
-      "p99_us": 1725.21,
-      "mean_us": 571.72
+      "p50_us": 671.6,
+      "p95_us": 741.12,
+      "p99_us": 1077.83,
+      "mean_us": 686.99
     },
     "yield_from_price_warm": {
-      "p50_us": 758.05,
-      "p95_us": 2161.07,
-      "p99_us": 3077.6,
-      "mean_us": 1033.7
+      "p50_us": 1340.05,
+      "p95_us": 1502.9,
+      "p99_us": 2402.45,
+      "mean_us": 1379.54
     },
     "risk_metrics_warm": {
-      "p50_us": 1177.55,
-      "p95_us": 2637.15,
-      "p99_us": 3556.05,
-      "mean_us": 1404.65
+      "p50_us": 2091.9,
+      "p95_us": 2198.8,
+      "p99_us": 2436.08,
+      "mean_us": 2101.74
     },
     "schedule_cold": {
-      "p50_us": 98.55,
-      "p95_us": 202.43,
-      "p99_us": 425.91,
-      "mean_us": 113.25
+      "p50_us": 165.6,
+      "p95_us": 175.7,
+      "p99_us": 218.55,
+      "mean_us": 167.81
     }
   },
   "batch": {
     "kernel_throughput": {
       "1000": {
-        "median_ms": 2.051,
-        "throughput_bonds_per_sec": 487685.9
+        "median_ms": 2.25,
+        "throughput_bonds_per_sec": 444523.5
       },
       "10000": {
-        "median_ms": 28.982,
-        "throughput_bonds_per_sec": 345037.0
+        "median_ms": 28.334,
+        "throughput_bonds_per_sec": 352934.1
       },
       "100000": {
-        "median_ms": 257.967,
-        "throughput_bonds_per_sec": 387645.9
+        "median_ms": 308.545,
+        "throughput_bonds_per_sec": 324101.8
       }
     },
     "memory_100k": {
@@ -57,11 +57,11 @@
     },
     "scalar_vs_vectorized_5k": {
       "n_bonds": 5000,
-      "scalar_ms": 34413.59,
-      "vectorized_e2e_ms": 300.61,
-      "vectorized_kernel_ms": 43.08,
-      "speedup_e2e": 114.5,
-      "speedup_kernel": 798.8
+      "scalar_ms": 35743.84,
+      "vectorized_e2e_ms": 331.25,
+      "vectorized_kernel_ms": 36.23,
+      "speedup_e2e": 107.9,
+      "speedup_kernel": 986.6
     }
   },
   "solver": {
