@@ -1,0 +1,92 @@
+{
+  "settlement_date": "2025-04-15",
+  "bonds": [
+    {
+      "bond_id": "CORP_5Y_FIXED",
+      "face_value": "1000",
+      "coupon_rate": "0.0575",
+      "frequency": 2,
+      "issue_date": "2024-01-15",
+      "maturity_date": "2029-01-15",
+      "day_count": "30/360_US",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "calendar_id": "US_SIFMA",
+      "structure": "FIXED",
+      "amortization": "BULLET",
+      "market_yield": "0.0540"
+    },
+    {
+      "bond_id": "UST_10Y_BENCH",
+      "face_value": "100",
+      "coupon_rate": "0.0450",
+      "frequency": 2,
+      "issue_date": "2025-02-15",
+      "maturity_date": "2035-02-15",
+      "day_count": "ACT/ACT_ISDA",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "calendar_id": "US_SIFMA",
+      "structure": "FIXED",
+      "amortization": "BULLET",
+      "market_yield": "0.0525"
+    },
+    {
+      "bond_id": "ABS_AMORT_QTR",
+      "face_value": "10000",
+      "coupon_rate": "0.0640",
+      "frequency": 4,
+      "issue_date": "2024-10-15",
+      "maturity_date": "2027-10-15",
+      "day_count": "ACT/360",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "calendar_id": "US_SIFMA",
+      "structure": "FIXED",
+      "amortization": "LINEAR",
+      "market_yield": "0.0610"
+    },
+    {
+      "bond_id": "ZERO_10Y_STRIP",
+      "face_value": "100",
+      "coupon_rate": "0",
+      "frequency": 0,
+      "issue_date": "2025-01-15",
+      "maturity_date": "2035-01-15",
+      "day_count": "ACT/365F",
+      "business_day_convention": "FOLLOWING",
+      "calendar_id": "WEEKEND",
+      "structure": "FIXED",
+      "amortization": "BULLET",
+      "market_yield": "0.0515"
+    },
+    {
+      "bond_id": "FRN_3Y_SOFR",
+      "face_value": "1000",
+      "coupon_rate": "0",
+      "frequency": 4,
+      "issue_date": "2024-07-15",
+      "maturity_date": "2027-07-15",
+      "day_count": "ACT/360",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "calendar_id": "US_SIFMA",
+      "structure": "FLOATING",
+      "reference_rate": "0.0435",
+      "spread": "0.0145",
+      "amortization": "BULLET",
+      "market_yield": "0.0565"
+    },
+    {
+      "bond_id": "STUB_SHORT_FIRST",
+      "face_value": "100",
+      "coupon_rate": "0.0600",
+      "frequency": 2,
+      "issue_date": "2025-03-01",
+      "maturity_date": "2028-06-15",
+      "stub_type": "SHORT_FIRST",
+      "day_count": "30E/360",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "calendar_id": "TARGET",
+      "structure": "FIXED",
+      "amortization": "BULLET",
+      "market_yield": "0.0580"
+    }
+  ]
+}

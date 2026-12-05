@@ -1,0 +1,15 @@
+{
+  "curve_id": "USD_TREASURY_ZERO_SAMPLE",
+  "interpolation": "CUBIC_SPLINE",
+  "points": [
+    {"tenor_years": "0.5", "rate": "0.0406"},
+    {"tenor_years": "1.0", "rate": "0.0421"},
+    {"tenor_years": "2.0", "rate": "0.0441"},
+    {"tenor_years": "3.0", "rate": "0.0457"},
+    {"tenor_years": "5.0", "rate": "0.0484"},
+    {"tenor_years": "7.0", "rate": "0.0507"},
+    {"tenor_years": "10.0", "rate": "0.0525"},
+    {"tenor_years": "20.0", "rate": "0.0556"},
+    {"tenor_years": "30.0", "rate": "0.0568"}
+  ]
+}
