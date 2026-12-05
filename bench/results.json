@@ -1,0 +1,80 @@
+{
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+    "cpu_logical_cores": 8,
+    "ram_gb": 7.77,
+    "python": "3.12.13",
+    "numpy": "2.5.5",
+    "seed": 42,
+    "data_assumptions": "100-par fixed-coupon bonds (1/2/4 freq, 2..20 periods, 200-900bps coupon, 150-950bps yield, fractional period w in [1/180, 1]) for batch benchmarks; 5Y semi-annual 30/360_US US_SIFMA bond for single-bond latency; 1..30Y bonds with yields in [-20%, +40%] for YTM solver distribution."
+  },
+  "single_bond": {
+    "price_from_yield_warm": {
+      "p50_us": 451.85,
+      "p95_us": 1232.1,
+      "p99_us": 1725.21,
+      "mean_us": 571.72
+    },
+    "yield_from_price_warm": {
+      "p50_us": 758.05,
+      "p95_us": 2161.07,
+      "p99_us": 3077.6,
+      "mean_us": 1033.7
+    },
+    "risk_metrics_warm": {
+      "p50_us": 1177.55,
+      "p95_us": 2637.15,
+      "p99_us": 3556.05,
+      "mean_us": 1404.65
+    },
+    "schedule_cold": {
+      "p50_us": 98.55,
+      "p95_us": 202.43,
+      "p99_us": 425.91,
+      "mean_us": 113.25
+    }
+  },
+  "batch": {
+    "kernel_throughput": {
+      "1000": {
+        "median_ms": 2.051,
+        "throughput_bonds_per_sec": 487685.9
+      },
+      "10000": {
+        "median_ms": 28.982,
+        "throughput_bonds_per_sec": 345037.0
+      },
+      "100000": {
+        "median_ms": 257.967,
+        "throughput_bonds_per_sec": 387645.9
+      }
+    },
+    "memory_100k": {
+      "current_mb": 44.81,
+      "peak_mb": 139.42
+    },
+    "scalar_vs_vectorized_5k": {
+      "n_bonds": 5000,
+      "scalar_ms": 34413.59,
+      "vectorized_e2e_ms": 300.61,
+      "vectorized_kernel_ms": 43.08,
+      "speedup_e2e": 114.5,
+      "speedup_kernel": 798.8
+    }
+  },
+  "solver": {
+    "n_bonds": 1000,
+    "min": 1,
+    "p50": 7.0,
+    "p95": 16.0,
+    "p99": 22.0,
+    "max": 28,
+    "mean": 8.35,
+    "methods": {
+      "newton": 897,
+      "brent": 103
+    }
+  }
+}
