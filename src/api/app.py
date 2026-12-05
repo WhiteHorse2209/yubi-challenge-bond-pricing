@@ -1,6 +1,7 @@
 """FastAPI service exposing bond cash flows, pricing, YTM, risk, and elasticity."""
 
 import logging
+import time
 from decimal import Decimal
 from pathlib import Path
 
@@ -8,6 +9,9 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 
 from api.schemas import (
+    BatchBondResultSchema,
+    BatchPriceRequest,
+    BatchPriceResponse,
     CashFlowSchema,
     CashFlowsResponse,
     CurveInputSchema,
@@ -29,10 +33,14 @@ from elasticity import (
     simulate_trade_data,
     suggest_optimal_quote,
 )
-from models import BondEngineError, ValidationError
+from models import BondEngineError, ValidationError, quantize_price
 from pricing import (
+    BatchPricingItem,
+    build_synthetic_batch_arrays,
+    price_batch_vectorized,
     price_from_curve,
     price_from_yield,
+    price_prepared_batch,
     risk_metrics,
     solve_yield_with_details,
     spreads_from_price,
@@ -278,4 +286,52 @@ def post_elasticity(req: ElasticityRequest) -> ElasticityResponse:
             )
             for o in obs
         ],
+    )
+
+
+@app.post("/batch/price", response_model=BatchPriceResponse)
+def post_batch_price(req: BatchPriceRequest) -> BatchPriceResponse:
+    """Vectorized NumPy batch valuation supporting 100k+ bonds."""
+    if req.items is not None:
+        batch_items = [
+            BatchPricingItem(
+                term_sheet=item.term_sheet.to_domain(),
+                settlement_date=item.settlement_date,
+                yield_to_maturity=item.yield_to_maturity,
+            )
+            for item in req.items
+        ]
+        t0 = time.perf_counter()
+        out = price_batch_vectorized(batch_items)
+        elapsed_s = time.perf_counter() - t0
+    elif req.synthetic_count is not None:
+        arrays = build_synthetic_batch_arrays(req.synthetic_count, seed=req.seed)
+        t0 = time.perf_counter()
+        out = price_prepared_batch(arrays)
+        elapsed_s = time.perf_counter() - t0
+    else:
+        raise ValidationError("Provide either 'items' or 'synthetic_count' in BatchPriceRequest.")
+
+    n = len(out.bond_ids)
+    limit = min(n, req.max_items_returned)
+    samples = [
+        BatchBondResultSchema(
+            bond_id=out.bond_ids[i],
+            clean_price=str(out.clean_price_decimal(i)),
+            dirty_price=str(out.dirty_price_decimal(i)),
+            accrued_interest=str(quantize_price(Decimal(str(float(out.accrued_interests[i]))))),
+            modified_duration=str(round(float(out.modified_durations[i]), 6)),
+            convexity=str(round(float(out.convexities[i]), 6)),
+            dv01=str(round(float(out.dv01s[i]), 6)),
+        )
+        for i in range(limit)
+    ]
+    throughput = n / max(elapsed_s, 1e-9)
+    return BatchPriceResponse(
+        total_count=n,
+        elapsed_ms=round(elapsed_s * 1000.0, 3),
+        throughput_bonds_per_sec=round(throughput, 1),
+        mean_clean_price=str(round(float(out.clean_prices.mean()), 6)),
+        mean_modified_duration=str(round(float(out.modified_durations.mean()), 6)),
+        sample_results=samples,
     )

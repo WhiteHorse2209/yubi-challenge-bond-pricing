@@ -30,8 +30,10 @@ from models import (
     to_decimal,
 )
 from pricing import (
+    build_synthetic_batch_arrays,
     price_from_curve,
     price_from_yield,
+    price_prepared_batch,
     risk_metrics,
     spreads_from_price,
     yield_from_price,
@@ -257,8 +259,19 @@ def demo(
         f"Expected Qty = {quote.expected_quantity} | Expected Revenue = {quote.expected_revenue}"
     )
 
+    batch_arrays = build_synthetic_batch_arrays(100_000, seed=42)
+    b0 = time.perf_counter()
+    batch_out = price_prepared_batch(batch_arrays)
+    b_elapsed = time.perf_counter() - b0
+    typer.echo("\n[6] Vectorized 100k-Bond Batch Benchmark:")
+    typer.echo(
+        f"  100,000 bonds priced+risked in {b_elapsed * 1000:.2f}ms "
+        f"({100_000 / max(b_elapsed, 1e-9):,.0f} bonds/sec, "
+        f"mean clean={batch_out.clean_prices.mean():.4f})"
+    )
+
     if not skip_tests:
-        typer.echo("\n[6] Automated Test Suite Summary:")
+        typer.echo("\n[7] Automated Test Suite Summary:")
         proc = subprocess.run(
             [sys.executable, "-m", "pytest", "-q"],
             check=False,
@@ -267,7 +280,7 @@ def demo(
             raise typer.Exit(code=proc.returncode)
 
     elapsed = time.perf_counter() - t_start
-    typer.echo(f"\n[7] Total End-to-End Demo Runtime: {elapsed:.2f}s (limit: 180s)")
+    typer.echo(f"\n[8] Total End-to-End Demo Runtime: {elapsed:.2f}s (limit: 180s)")
 
 
 if __name__ == "__main__":

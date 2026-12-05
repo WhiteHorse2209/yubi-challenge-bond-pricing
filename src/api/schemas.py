@@ -219,3 +219,35 @@ class ElasticityResponse(BaseModel):
     unit_cost: str
     at_boundary: bool
     observations: list[TradeObservationSchema]
+
+
+class BatchBondInputSchema(BaseModel):
+    term_sheet: BondTermSheetSchema
+    settlement_date: date
+    yield_to_maturity: DecField
+
+
+class BatchPriceRequest(BaseModel):
+    items: list[BatchBondInputSchema] | None = None
+    synthetic_count: int | None = Field(default=None, ge=1, le=500000)
+    seed: int = 42
+    max_items_returned: int = Field(default=50, ge=1, le=1000)
+
+
+class BatchBondResultSchema(BaseModel):
+    bond_id: str
+    clean_price: str
+    dirty_price: str
+    accrued_interest: str
+    modified_duration: str
+    convexity: str
+    dv01: str
+
+
+class BatchPriceResponse(BaseModel):
+    total_count: int
+    elapsed_ms: float
+    throughput_bonds_per_sec: float
+    mean_clean_price: str
+    mean_modified_duration: str
+    sample_results: list[BatchBondResultSchema]
